@@ -1,6 +1,8 @@
 module github.com/prizarena/arena
 
-go 1.27.0
+go 1.26.0
+
+toolchain go1.27.0
 
 require (
 	github.com/pkg/errors v0.9.1
