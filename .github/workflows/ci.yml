@@ -34,8 +34,18 @@ jobs:
       - name: Go build
         run: go build ./...
 
+      # ffjson predates Go's standard generated-file header. Classify its
+      # generated codecs without changing their source or hand-written checks.
+      - name: Configure generated source recognition
+        run: |
+          cat > "$RUNNER_TEMP/arena-lint.yml" <<'EOF'
+          version: "2"
+          linters:
+            exclusions:
+              generated: lax
+          EOF
       - name: Go lint
         uses: golangci/golangci-lint-action@v10.0.0
         with:
           version: v2.13.2
-          args: --timeout=3m
+          args: --timeout=3m --config=${{ runner.temp }}/arena-lint.yml
